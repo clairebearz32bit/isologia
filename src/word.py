@@ -9,14 +9,32 @@ from enum import Enum
 from dataclasses import dataclass, field
 
 
+"""
+General algorithm flow:
+1. Get etymology off of wiktionary using requests and find the etymology using regex:
+I don't love relying on an API for this, it'd be nice to find a dataset. Would require something like pandas to parse the data.
+
+2. Clean the data and use a generator function to yield the results.
+
+3. Get different word etymology types:
+I don't think this is the best way to do this. It'd be better if I could find static sources for categorization.
+Wiktionary appears to have dozens of templates for etymologies, so it is difficult to choose which to include here.
+inh is inherited, der is derived, surf is surface analysis, af is affix, suf is suffix, pre is prefix, m is mentioned.
+
+4. 
+"""
+
+
 class Word:
 
     def __init__(self, word):
         self.word = word
+        self.use_local_data = True
 
     """
     WARNING: This function uses API calls to wiktionary, use it sparingly.
-    Parse the JSON response and dump it into a file by default. Prepares the etymology to be put into a directed multigraph with networkx.
+    Parse the JSON response and dump it into a file by default. Prepares the etymology to be put into a directed 
+    multigraph with networkx.
     """
     def get_etymology(self, dump_json=True):
         URL = "https://en.wiktionary.org/w/api.php?action=parse&page={}&prop=wikitext&format=json&origin=*"
@@ -36,8 +54,9 @@ class Word:
             r"(?P<etymology>.*?)"
             r"(?=^={3,6}[^=\n].*?={3,6}\s*$|^==[^=\n].*?==\s*$|\Z)",
             response,
-            flags=re.MULTILINE | re.DOTALL,
+            flags=re.MULTILINE | re.DOTALL
         )
+
         if not match:
             return None
 
@@ -51,13 +70,23 @@ class Word:
         return etymology
 
     def get_tokens(self):
+        # TODO Incorporate Dataset() to get the word without API calls primarily. Use a boolean to determine the mode.
         # Just uses static text for now to avoid API calls while I write the logic.
-        # r = self.get_response()
-        r = """{{etymon|en|:inh|enm:ethymologie|tree=1}}\nFrom {{inh|en|enm|ethymologie}}, from {{der|en|fro|ethimologie}}, from {{der|en|la|etymologia}}, from {{der|en|grc|\u1f10\u03c4\u03c5\u03bc\u03bf\u03bb\u03bf\u03b3\u03af\u03b1}}, from {{m|grc|\u1f14\u03c4\u03c5\u03bc\u03bf\u03bd||true sense}} and {{m|grc|-\u03bb\u03bf\u03b3\u03af\u03b1||study or logic of}}, from {{m|grc|\u03bb\u03cc\u03b3\u03bf\u03c2||word; explanation}}. {{surf|en|etymo-|-logy}}."""
+        r = self.get_etymology()
+        # r = """{{etymon|en|:inh|enm:ethymologie|tree=1}}\nFrom {{inh|en|enm|ethymologie}}, from {{der|en|fro|ethimologie}}, from {{der|en|la|etymologia}}, from {{der|en|grc|\u1f10\u03c4\u03c5\u03bc\u03bf\u03bb\u03bf\u03b3\u03af\u03b1}}, from {{m|grc|\u1f14\u03c4\u03c5\u03bc\u03bf\u03bd||true sense}} and {{m|grc|-\u03bb\u03bf\u03b3\u03af\u03b1||study or logic of}}, from {{m|grc|\u03bb\u03cc\u03b3\u03bf\u03c2||word; explanation}}. {{surf|en|etymo-|-logy}}."""
         r = re.split(r"[{}\n.]", r)
         for s in r:
             if s not in ("", " ", None):
                 yield s
+
+    def get_node_t(self, node):
+        if "inh" in node:
+            return NodeType.INHERITED
+
+        elif "der" in node:
+            return NodeType.DERIVED
+
+        # elif
 
     def parse_etymology(self):
         depth = 0
@@ -68,20 +97,20 @@ class Word:
             token = token.lower().split("|")
             print(token)
             parents = []
-            node_t = None
+            node_t = self.get_node_t(token)
             next_token = None
 
             if "inh" in token:
                 node_t = NodeType.INHERITED
 
             elif "der" in token:
-                node_t = NodeType.BORROWED
+                node_t = NodeType.DERIVED
 
             # This means this is the 1st parent
             if "tree=1" in token:
                 next(tokens)
 
-            if node_t in (NodeType.INHERITED, NodeType.BORROWED):
+            if node_t in (NodeType.INHERITED, NodeType.DERIVED):
                 token[:] = token[1:]
                 word = token[-1]
                 language_code = token[1]
@@ -119,9 +148,13 @@ class Node:
     depth: int
     parents: list[Node] = field(default=None)
 
-# Wiktionary differentiates 'inherited' words-which are essentially native words-and 'borrowed' words.
-# inh denotes inherited, der denotes borrowed. idk what m| means yet.
+# TODO Add all possible descendant types.. idk if an enum is best for this given how many dozens of them there are.
+# &
 class NodeType(Enum):
     INHERITED = 0
-    BORROWED = 1
+    DERIVED = 1
     SURFACE = 2
+    PREFIX = 3
+    SUFFIX = 4
+    AFFIX = 5
+    MENTIONED = 6

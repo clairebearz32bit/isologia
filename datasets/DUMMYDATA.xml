@@ -1,0 +1,122 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.11/ http://www.mediawiki.org/xml/export-0.11.xsd" version="0.11" xml:lang="en">
+  <siteinfo>
+    <sitename>Wiktionary</sitename>
+    <dbname>enwiktionary</dbname>
+    <base>https://en.wiktionary.org/wiki/Wiktionary:Main_Page</base>
+    <generator>MediaWiki 1.48.0-wmf.1</generator>
+    <case>case-sensitive</case>
+    <namespaces>
+      <namespace key="-2" case="case-sensitive">Media</namespace>
+      <namespace key="-1" case="first-letter">Special</namespace>
+      <namespace key="0" case="case-sensitive" />
+      <namespace key="1" case="case-sensitive">Talk</namespace>
+      <namespace key="2" case="first-letter">User</namespace>
+      <namespace key="3" case="first-letter">User talk</namespace>
+      <namespace key="4" case="case-sensitive">Wiktionary</namespace>
+      <namespace key="5" case="case-sensitive">Wiktionary talk</namespace>
+      <namespace key="6" case="case-sensitive">File</namespace>
+      <namespace key="7" case="case-sensitive">File talk</namespace>
+      <namespace key="8" case="first-letter">MediaWiki</namespace>
+      <namespace key="9" case="first-letter">MediaWiki talk</namespace>
+      <namespace key="10" case="case-sensitive">Template</namespace>
+      <namespace key="11" case="case-sensitive">Template talk</namespace>
+      <namespace key="12" case="case-sensitive">Help</namespace>
+      <namespace key="13" case="case-sensitive">Help talk</namespace>
+      <namespace key="14" case="case-sensitive">Category</namespace>
+      <namespace key="15" case="case-sensitive">Category talk</namespace>
+      <namespace key="90" case="case-sensitive">Thread</namespace>
+      <namespace key="91" case="case-sensitive">Thread talk</namespace>
+      <namespace key="92" case="case-sensitive">Summary</namespace>
+      <namespace key="93" case="case-sensitive">Summary talk</namespace>
+      <namespace key="100" case="case-sensitive">Appendix</namespace>
+      <namespace key="101" case="case-sensitive">Appendix talk</namespace>
+      <namespace key="106" case="case-sensitive">Rhymes</namespace>
+      <namespace key="107" case="case-sensitive">Rhymes talk</namespace>
+      <namespace key="108" case="case-sensitive">Transwiki</namespace>
+      <namespace key="109" case="case-sensitive">Transwiki talk</namespace>
+      <namespace key="110" case="case-sensitive">Thesaurus</namespace>
+      <namespace key="111" case="case-sensitive">Thesaurus talk</namespace>
+      <namespace key="114" case="case-sensitive">Citations</namespace>
+      <namespace key="115" case="case-sensitive">Citations talk</namespace>
+      <namespace key="116" case="case-sensitive">Sign gloss</namespace>
+      <namespace key="117" case="case-sensitive">Sign gloss talk</namespace>
+      <namespace key="118" case="case-sensitive">Reconstruction</namespace>
+      <namespace key="119" case="case-sensitive">Reconstruction talk</namespace>
+      <namespace key="710" case="case-sensitive">TimedText</namespace>
+      <namespace key="711" case="case-sensitive">TimedText talk</namespace>
+      <namespace key="828" case="case-sensitive">Module</namespace>
+      <namespace key="829" case="case-sensitive">Module talk</namespace>
+      <namespace key="1728" case="case-sensitive">Event</namespace>
+      <namespace key="1729" case="case-sensitive">Event talk</namespace>
+      <namespace key="2600" case="first-letter">Topic</namespace>
+    </namespaces>
+  </siteinfo>
+  <page>
+    <title>Wiktionary:Welcome, newcomers</title>
+    <ns>4</ns>
+    <id>6</id>
+    <revision>
+      <id>91562274</id>
+      <parentid>91397227</parentid>
+      <timestamp>2026-07-10T22:34:09Z</timestamp>
+      <contributor>
+        <username>TranqyPoo</username>
+        <id>4282549</id>
+      </contributor>
+      <comment>partial overhaul (see talk page)</comment>
+      <origin>91562274</origin>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="5473" sha1="hianno4f0gnwgmotxe3ago81jdgt1x6" xml:space="preserve">{{hatnote|If you are an editor from [[w:|Wikipedia]], see: [[Wiktionary:Wiktionary for Wikipedians]]}}
+{{shortcut|WT:About|WT:Welcome|WT:WELCOME}}
+Hello, welcome and thank you for taking the first step in making Wiktionary a better place! If you do not know what Wiktionary is, please visit the [[Wiktionary:Main_Page|main page]]. This page is designed to provide newcomers with the minimum necessary information to start editing effectively and without issues. All contributions are welcome, no matter your expertise!
+
+==Prerequisites==
+Before diving in, it is important that you know some general rules. Namely:
+# All entries are subject to our [[WT:CFI|inclusion criteria]]. Basically, we only record words and their definitions for how they have been actually used; no matter how informal, ungrammatical or offensive they are. Notable examples include: {{m|en|ain't}}, {{m|en|irregardless}}, {{m|en|rizz}}.
+#* We do not {{l|en|prescribe|id=require}} or {{l|en|proscribe|id=denounce}} terms; instead, we only note that a language community has done so.
+#* We do not create [[ghost word]]s (no matter how intuitive they may seem), as [[Appendix:English dictionary-only terms|other dictionaries]] have done in the past.
+# We follow a [[WT:EL|strict entry layout]]; each header has its own policy section. For a beginner, all you need to know is:
+#* It is recommended to copy a similar looking entry within your language and make applicable changes. Consult the policy as you become more curious.
+#* Do not create headers with a never-before-seen title. If you want to make a change, consult the [[:Category:Wiktionary language considerations|language community]].
+
+==Editing Wiktionary==
+{{also|Help:How to edit a page}}
+With that out of the way, you can now start your editorial journey! Wiktionary may seem overwhelming at first with its enormous amount of content and so, you may not know where to start. Here are a few inspirations:
+* Open up a random page in a book and pick a word that sticks out to you (or a news article, reddit post...the sky is the limit).
+* Learning a foreign language? See if our coverage matches what you have learned!
+* Have a favorite quote that illustrates a word quite well? [[Wiktionary:Quotations#Formatting_individual_quotations|Cite it!]]
+* Know how to pronounce a word from your native language? [[Help:Audio pronunciations|Record it!]]
+
+You can jump in right now and add or alter a definition, add [[Wiktionary:Example sentences|example sentences]], or help us format or categorize entries properly. You can even [[Help:Starting a new page|create a page]] for a missing term. Do not be afraid to [[Wiktionary:Be bold in updating pages|be bold]] in editing pages! However, there is no shame in asking for help or verification at our [[WT:ID|information desk]]; people here want to help!
+
+How could allowing everyone to edit produce a high-quality product instead of total disorder? Because keeping it open to everyone creates the potential for making many good and ever-improving entries. Records are kept of all changes, so even unhelpful edits can easily be reverted by other users. In essence: “[[given enough eyeballs, all bugs are shallow|Given enough eyeballs, all bugs are shallow]].”
+
+On that note, please help us understand how you discovered the meaning of a word by providing a [[Wiktionary:Quotations|quotation]] or a [[Wiktionary:References|reference citation]]. The more specific, the better!
+
+==Norms and etiquette==
+{{also|Help:Interacting with other users}}
+One important thing you should know is that we have borrowed from our sister project [[:W:|Wikipedia]] some [[Wikipedia:Norm (sociology)|cultural norms]] you should respect:
+# We try not to argue pointlessly. This isn't a debate forum. After civilized and reasonable discussion, we try to reach broad consensus to present an accurate, neutral summary of all relevant facts for future readers.
+# We try to make the entries [[WT:NPOV|as unbiased as we can]], meaning that definitions or descriptions—even of controversial topics—are not meant to be platforms for preaching of any kind.
+# Bear in mind this is a ''dictionary'', which means there are many [[Wiktionary:What Wiktionary is not|things it is not]].
+# At any point, if you are uncomfortable changing someone else's work, and you want to add a thought (or question or comment) about an entry or other page, the place is its [[Wiktionary:Talk page|talk page]] (click on the &quot;Discussion&quot; tab at the top or the &quot;Discuss this page&quot; link in the sidebar or elsewhere, depending on your preference skin). Note, though, that we try to keep discussions focused on improving this dictionary.
+
+We highly recommend [[Special:CreateAccount|creating an account]], so that you may build rapport, gain mentorship, help shape Wiktionary's practices in part or as a whole and, most importantly, become part of the community!
+
+==For more information==
+More introductory information and descriptions of community norms are on the following pages:
+*[[Help:Starting a new page|How to start a page]]
+*[[:w:Wikipedia:Staying cool when the editing gets hot|Staying cool when editing gets hot]]
+*[[Help:FAQ|Wiktionary FAQ]]
+*[[Wiktionary:News for editors|News for editors]]
+*[[Wiktionary:Namespace|Wiktionary namespaces]]
+For more policy and style guidelines or guidance, see our [[Help:Contents]] or [[Wiktionary:Community Portal|Community Portal]].
+
+[[Category:Wiktionary beginners]]
+
+[[vi:Wiktionary:Giới thiệu]]</text>
+      <sha1>hianno4f0gnwgmotxe3ago81jdgt1x6</sha1>
+    </revision>
+  </page>
+</mediawiki>

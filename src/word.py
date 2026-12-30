@@ -3,9 +3,11 @@ from __future__ import annotations
 import re
 import json
 import requests
+import warnings
 import networkx as nx
 
 from enum import Enum
+from .dataset import Dataset
 from dataclasses import dataclass, field
 
 
@@ -27,23 +29,40 @@ inh is inherited, der is derived, surf is surface analysis, af is affix, suf is 
 
 class Word:
 
-    def __init__(self, word):
+    def __init__(self, word, dataset_path=None, use_local_data=True):
         self.word = word
-        self.use_local_data = True
+
+        if dataset_path is None:
+            raise RuntimeError("You must specify a dataset path or set use_local_data=True")
+
+        self.dataset_path = dataset_path
+
+        if not use_local_data:
+            warnings.warn("This uses the Wiktionary API")
+
+        self.use_local_data = use_local_data
+
+
 
     """
     WARNING: This function uses API calls to wiktionary, use it sparingly.
     Parse the JSON response and dump it into a file by default. Prepares the etymology to be put into a directed 
-    multigraph with networkx.
+    multigraph with networkx. Keeping it limited to English for now, can probably extend once i add every etymological 
+    template for a child.
     """
-    def get_etymology(self, dump_json=True):
-        URL = "https://en.wiktionary.org/w/api.php?action=parse&page={}&prop=wikitext&format=json&origin=*"
-        headers = {"User-Agent": "Isologia/0.0 (https://github.com/clairebearz32bit/isologia)"}
+    def get_etymology(self, dump_json=False):
+        if not self.use_local_data:
+            URL = "https://en.wiktionary.org/w/api.php?action=parse&page={}&prop=wikitext&format=json&origin=*"
+            headers = {"User-Agent": "Isologia/0.0 (https://github.com/clairebearz32bit/isologia)"}
 
-        response = requests.get(URL.format(self.word), headers=headers).json()
-        response = response["parse"]["wikitext"]["*"]
+            data = requests.get(URL.format(self.word), headers=headers).json()
+            data = data["parse"]["wikitext"]["*"]
 
-        if "===Etymology===" not in response or "==English==" not in response:
+        else:
+            dataset = Dataset()
+            data = dataset.get_word(self.word, self.dataset_path)
+
+        if "===Etymology===" not in data or "==English==" not in data:
             # Maybe add another source here as a fallback?
             # Can maybe add support for other languages later
             raise Exception("This word does not have an English etymology section on Wiktionary.")
@@ -53,7 +72,7 @@ class Word:
             r"^===Etymology===\s*\n"
             r"(?P<etymology>.*?)"
             r"(?=^={3,6}[^=\n].*?={3,6}\s*$|^==[^=\n].*?==\s*$|\Z)",
-            response,
+            data,
             flags=re.MULTILINE | re.DOTALL
         )
 
@@ -62,8 +81,9 @@ class Word:
 
         etymology = match.group("etymology").strip()
 
-        if dump_json:
+        if dump_json == True:
             filepath = "./{}_ETYMOLOGY.json".format(self.word)
+
             with open(filepath, "w+") as fp:
                 json.dump(etymology, fp, indent=4)
 

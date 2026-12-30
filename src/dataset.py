@@ -1,11 +1,14 @@
 import xml.etree.ElementTree as ET
 import os
+import time
 
 
 class Dataset:
-    def find_word(self, word):
+    def get_word(self, word, dataset_path):
+        if not os.path.exists(os.path.abspath(dataset_path)):
+            raise FileNotFoundError(dataset_path)
 
-        tree = ET.iterparse("../datasets/enwiktionary-20261101-pages-articles-multistream1.xml")
+        tree = ET.iterparse(dataset_path)
         # tree = ET.iterparse("../datasets/DUMMYDATA.xml")
         ns = "{http://www.mediawiki.org/xml/export-0.11/}"
 
@@ -15,7 +18,8 @@ class Dataset:
 
                 if word == title:
                     text = elem.findtext(f"{ns}revision/{ns}text")
-                    print(text)
+                    return text
+                    # print(text)
 
         # for i, child in enumerate(root):
         #     if child.tag.endswith("page"):
@@ -26,5 +30,9 @@ class Dataset:
 
 
 if __name__ == '__main__':
+    start = time.time()
+    path = r"../datasets/enwiktionary-20261101-pages-articles-multistream.xml"
     dataset = Dataset()
-    dataset.find_word("enchanting")
+    dataset.get_word("enchanting", path)
+    end = time.time()
+    print(end - start)
